@@ -656,8 +656,26 @@ export default function Index() {
     setSelectedProduct(products[0]);
   };
 
-  // Handle product card click - directly open full modal
+  // Get popup data for a product based on its size
+  const getProductPopup = (product: any) => {
+    const sizeNumber = parseInt(product.size.replace(' ct', ''));
+    return adminData?.popups?.[sizeNumber as keyof typeof adminData.popups];
+  };
+
+  // Handle product card click - show popup first
   const handleProductClick = (product: any) => {
+    const popupData = getProductPopup(product);
+    if (popupData) {
+      setActivePopup({ product, popupData });
+    } else {
+      // Fallback to direct modal if no popup configured
+      setSelectedProduct(product);
+    }
+  };
+
+  // Open full product modal from popup
+  const openFullProductModal = (product: any) => {
+    setActivePopup(null);
     setSelectedProduct(product);
   };
 
