@@ -53,6 +53,7 @@ const ProductsAdmin = () => {
     walmartLink: "",
     bulletPoints: [],
     tags: [],
+    promotionalText: "",
   });
 
   return (
@@ -136,6 +137,14 @@ const ProductsAdmin = () => {
                   onChange={(e) => onChange({ ...product, description: e.target.value })}
                   placeholder="Product description"
                   rows={3}
+                />
+              </FormGroup>
+
+              <FormGroup label="Promotional Text" description="Optional promotional message displayed in product modal">
+                <Input
+                  value={product.promotionalText || ""}
+                  onChange={(e) => onChange({ ...product, promotionalText: e.target.value })}
+                  placeholder="Limited time offer with free shipping!"
                 />
               </FormGroup>
 
