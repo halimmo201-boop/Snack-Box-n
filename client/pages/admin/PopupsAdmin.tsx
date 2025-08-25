@@ -52,7 +52,8 @@ const PopupsAdmin = () => {
     name: `Popup ${data.length + 1}`,
     trigger: "button-click",
     title: "",
-    content: "",
+    description: "",
+    promotionalText: "",
     buttonText: "",
     buttonLink: "",
     image: "",
@@ -97,10 +98,18 @@ const PopupsAdmin = () => {
             </h3>
           )}
           
-          {popup.content && (
-            <p className="text-gray-600 mb-4 leading-relaxed">
-              {popup.content}
+          {popup.description && (
+            <p className="text-gray-600 mb-3 leading-relaxed">
+              {popup.description}
             </p>
+          )}
+
+          {popup.promotionalText && (
+            <div className="bg-gradient-to-r from-logo-green/10 to-green-400/10 border border-logo-green/20 rounded-lg p-3 mb-4">
+              <p className="text-logo-green font-semibold text-sm">
+                {popup.promotionalText}
+              </p>
+            </div>
           )}
           
           {popup.buttonText && (
@@ -287,12 +296,20 @@ const PopupsAdmin = () => {
                   <div className="space-y-4">
                     <h5 className="font-medium text-gray-900">Content</h5>
                     
-                    <FormGroup label="Content" description="Main message or offer description">
+                    <FormGroup label="Description" description="Main message or offer description">
                       <Textarea
-                        value={popup.content}
-                        onChange={(e) => onChange({ ...popup, content: e.target.value })}
-                        placeholder="Get 10% off your first order when you sign up for our newsletter."
-                        rows={4}
+                        value={popup.description}
+                        onChange={(e) => onChange({ ...popup, description: e.target.value })}
+                        placeholder="Our 35-count snack box is perfect for testing our premium variety. Great for small offices, dorm rooms, or personal treats."
+                        rows={3}
+                      />
+                    </FormGroup>
+
+                    <FormGroup label="Promotional Text" description="Special promotional content or highlight">
+                      <Input
+                        value={popup.promotionalText}
+                        onChange={(e) => onChange({ ...popup, promotionalText: e.target.value })}
+                        placeholder="Limited time offer with free shipping!"
                       />
                     </FormGroup>
 
