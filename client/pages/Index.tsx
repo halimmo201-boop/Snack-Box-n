@@ -1845,6 +1845,17 @@ export default function Index() {
                       </div>
                     </div>
 
+                    {/* Promotional Text */}
+                    {selectedProduct.promotionalText && (
+                      <div className="mb-6">
+                        <div className="bg-gradient-to-r from-logo-green/10 to-green-400/10 border border-logo-green/20 rounded-lg p-4 text-center">
+                          <p className="text-logo-green font-bold text-base sm:text-lg">
+                            {selectedProduct.promotionalText}
+                          </p>
+                        </div>
+                      </div>
+                    )}
+
                     {/* Product Description */}
                     <div className="mb-6">
                       <h3 className="text-xl font-bold text-gray-900 mb-4">
