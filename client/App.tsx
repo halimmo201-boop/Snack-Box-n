@@ -19,7 +19,6 @@ import TestimonialsAdmin from "./pages/admin/TestimonialsAdmin";
 import TikTokAdmin from "./pages/admin/TikTokAdmin";
 import CTAAdmin from "./pages/admin/CTAAdmin";
 import SEOAdmin from "./pages/admin/SEOAdmin";
-import PopupsAdmin from "./pages/admin/PopupsAdmin";
 import FooterAdmin from "./pages/admin/FooterAdmin";
 import { useEffect } from "react";
 
@@ -152,7 +151,6 @@ const App = () => {
               <Route path="tiktok" element={<TikTokAdmin />} />
               <Route path="cta" element={<CTAAdmin />} />
               <Route path="seo" element={<SEOAdmin />} />
-              <Route path="popups" element={<PopupsAdmin />} />
               <Route path="footer" element={<FooterAdmin />} />
             </Route>
 
