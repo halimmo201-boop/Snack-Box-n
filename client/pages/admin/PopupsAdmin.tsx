@@ -22,7 +22,7 @@ const PopupsAdmin = () => {
       image: "",
       promotionalText: "",
       orderNowLink: "",
-      viewDetailsButtonText: "View Full Details"
+      viewDetailsButtonText: "View Full Details",
     },
     42: {
       title: "",
@@ -30,7 +30,7 @@ const PopupsAdmin = () => {
       image: "",
       promotionalText: "",
       orderNowLink: "",
-      viewDetailsButtonText: "View Full Details"
+      viewDetailsButtonText: "View Full Details",
     },
     52: {
       title: "",
@@ -38,7 +38,7 @@ const PopupsAdmin = () => {
       image: "",
       promotionalText: "",
       orderNowLink: "",
-      viewDetailsButtonText: "View Full Details"
+      viewDetailsButtonText: "View Full Details",
     },
     105: {
       title: "",
@@ -46,13 +46,16 @@ const PopupsAdmin = () => {
       image: "",
       promotionalText: "",
       orderNowLink: "",
-      viewDetailsButtonText: "View Full Details"
-    }
+      viewDetailsButtonText: "View Full Details",
+    },
   });
   const [saving, setSaving] = useState(false);
   const [originalData, setOriginalData] = useState<AdminData["popups"]>(data);
   const [products, setProducts] = useState<AdminData["products"]>([]);
-  const [previewPopup, setPreviewPopup] = useState<{popup: PopupData, size: string} | null>(null);
+  const [previewPopup, setPreviewPopup] = useState<{
+    popup: PopupData;
+    size: string;
+  } | null>(null);
 
   useEffect(() => {
     const adminData = getAdminData();
@@ -78,23 +81,26 @@ const PopupsAdmin = () => {
     setData(originalData);
   };
 
-  const updatePopup = (size: keyof AdminData["popups"], updates: Partial<PopupData>) => {
-    setData(prev => ({
+  const updatePopup = (
+    size: keyof AdminData["popups"],
+    updates: Partial<PopupData>,
+  ) => {
+    setData((prev) => ({
       ...prev,
-      [size]: { ...prev[size], ...updates }
+      [size]: { ...prev[size], ...updates },
     }));
   };
 
   const getProductForSize = (size: string) => {
-    return products.find(product => product.size === `${size} ct`);
+    return products.find((product) => product.size === `${size} ct`);
   };
 
-  const PopupPreviewModal = ({ 
-    popup, 
-    size, 
-    onClose 
-  }: { 
-    popup: PopupData; 
+  const PopupPreviewModal = ({
+    popup,
+    size,
+    onClose,
+  }: {
+    popup: PopupData;
     size: string;
     onClose: () => void;
   }) => (
@@ -104,11 +110,21 @@ const PopupsAdmin = () => {
           onClick={onClose}
           className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 z-10 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100"
         >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+          <svg
+            className="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M6 18L18 6M6 6l12 12"
+            />
           </svg>
         </button>
-        
+
         <div className="p-6">
           {popup.image && (
             <div className="mb-4">
@@ -119,13 +135,13 @@ const PopupsAdmin = () => {
               />
             </div>
           )}
-          
+
           {popup.title && (
             <h3 className="text-xl font-bold text-gray-900 mb-3">
               {popup.title}
             </h3>
           )}
-          
+
           {popup.description && (
             <p className="text-gray-600 mb-4 leading-relaxed">
               {popup.description}
@@ -139,20 +155,20 @@ const PopupsAdmin = () => {
               </p>
             </div>
           )}
-          
+
           <div className="flex gap-3">
             {popup.orderNowLink && (
               <Button
                 className="flex-1 bg-logo-green hover:bg-green-600 text-white font-bold"
                 onClick={() => {
-                  window.open(popup.orderNowLink, '_blank');
+                  window.open(popup.orderNowLink, "_blank");
                 }}
               >
                 <ShoppingCart className="w-4 h-4 mr-2" />
                 Order Now
               </Button>
             )}
-            
+
             <Button
               variant="outline"
               className="flex-1 border-blue-500 text-blue-600 hover:bg-blue-50"
@@ -171,10 +187,30 @@ const PopupsAdmin = () => {
   );
 
   const productSizes = [
-    { size: 35, label: "35 Count", color: "bg-blue-500", description: "Starter Pack" },
-    { size: 42, label: "42 Count", color: "bg-green-500", description: "Popular Choice" },
-    { size: 52, label: "52 Count", color: "bg-purple-500", description: "Best Value" },
-    { size: 105, label: "105 Count", color: "bg-orange-500", description: "Ultimate Pack" }
+    {
+      size: 35,
+      label: "35 Count",
+      color: "bg-blue-500",
+      description: "Starter Pack",
+    },
+    {
+      size: 42,
+      label: "42 Count",
+      color: "bg-green-500",
+      description: "Popular Choice",
+    },
+    {
+      size: 52,
+      label: "52 Count",
+      color: "bg-purple-500",
+      description: "Best Value",
+    },
+    {
+      size: 105,
+      label: "105 Count",
+      color: "bg-orange-500",
+      description: "Ultimate Pack",
+    },
   ];
 
   return (
@@ -182,7 +218,8 @@ const PopupsAdmin = () => {
       <div>
         <h1 className="text-3xl font-bold text-gray-900">Popups Management</h1>
         <p className="text-gray-600 mt-2">
-          Manage promotional popups for each product size. These popups appear when customers click on product cards.
+          Manage promotional popups for each product size. These popups appear
+          when customers click on product cards.
         </p>
       </div>
 
@@ -208,21 +245,29 @@ const PopupsAdmin = () => {
             {productSizes.map(({ size, label, color, description }) => {
               const product = getProductForSize(size.toString());
               const popup = data[size as keyof AdminData["popups"]];
-              const isConfigured = popup.title && popup.description && popup.orderNowLink;
-              
+              const isConfigured =
+                popup.title && popup.description && popup.orderNowLink;
+
               return (
                 <Card key={size} className="text-center">
                   <CardContent className="p-4">
-                    <div className={`w-12 h-12 ${color} rounded-full flex items-center justify-center mx-auto mb-3`}>
+                    <div
+                      className={`w-12 h-12 ${color} rounded-full flex items-center justify-center mx-auto mb-3`}
+                    >
                       <Package2 className="w-6 h-6 text-white" />
                     </div>
                     <h3 className="font-bold text-gray-900">{label}</h3>
                     <p className="text-sm text-gray-600 mb-2">{description}</p>
-                    <Badge variant={isConfigured ? "default" : "secondary"} className="text-xs">
+                    <Badge
+                      variant={isConfigured ? "default" : "secondary"}
+                      className="text-xs"
+                    >
                       {isConfigured ? "Configured" : "Needs Setup"}
                     </Badge>
                     {product && (
-                      <p className="text-xs text-gray-500 mt-1">${product.price}</p>
+                      <p className="text-xs text-gray-500 mt-1">
+                        ${product.price}
+                      </p>
                     )}
                   </CardContent>
                 </Card>
@@ -234,26 +279,45 @@ const PopupsAdmin = () => {
           {productSizes.map(({ size, label, color, description }) => {
             const popup = data[size as keyof AdminData["popups"]];
             const product = getProductForSize(size.toString());
-            
+
             return (
-              <Card key={size} className="border-l-4" style={{ borderLeftColor: color.replace('bg-', '').replace('-500', '') === 'blue' ? '#3b82f6' : color.replace('bg-', '').replace('-500', '') === 'green' ? '#10b981' : color.replace('bg-', '').replace('-500', '') === 'purple' ? '#8b5cf6' : '#f97316' }}>
+              <Card
+                key={size}
+                className="border-l-4"
+                style={{
+                  borderLeftColor:
+                    color.replace("bg-", "").replace("-500", "") === "blue"
+                      ? "#3b82f6"
+                      : color.replace("bg-", "").replace("-500", "") === "green"
+                        ? "#10b981"
+                        : color.replace("bg-", "").replace("-500", "") ===
+                            "purple"
+                          ? "#8b5cf6"
+                          : "#f97316",
+                }}
+              >
                 <CardHeader>
                   <div className="flex items-center justify-between">
                     <div>
                       <CardTitle className="flex items-center gap-3">
-                        <div className={`w-8 h-8 ${color} rounded-full flex items-center justify-center`}>
+                        <div
+                          className={`w-8 h-8 ${color} rounded-full flex items-center justify-center`}
+                        >
                           <Package2 className="w-4 h-4 text-white" />
                         </div>
                         {label} Popup Configuration
                       </CardTitle>
                       <p className="text-gray-600 text-sm mt-1">
-                        {description} • {product ? `$${product.price}` : 'Product not found'}
+                        {description} •{" "}
+                        {product ? `$${product.price}` : "Product not found"}
                       </p>
                     </div>
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => setPreviewPopup({ popup, size: size.toString() })}
+                      onClick={() =>
+                        setPreviewPopup({ popup, size: size.toString() })
+                      }
                       className="flex items-center gap-2"
                     >
                       <Eye className="w-4 h-4" />
@@ -266,27 +330,48 @@ const PopupsAdmin = () => {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       {/* Left Column */}
                       <div className="space-y-4">
-                        <FormGroup label="Popup Title" description="Compelling headline for this product size">
+                        <FormGroup
+                          label="Popup Title"
+                          description="Compelling headline for this product size"
+                        >
                           <Input
                             value={popup.title}
-                            onChange={(e) => updatePopup(size as keyof AdminData["popups"], { title: e.target.value })}
+                            onChange={(e) =>
+                              updatePopup(size as keyof AdminData["popups"], {
+                                title: e.target.value,
+                              })
+                            }
                             placeholder={`e.g., ${description} - Perfect for...`}
                           />
                         </FormGroup>
 
-                        <FormGroup label="Description" description="Detailed description that highlights the benefits of this size">
+                        <FormGroup
+                          label="Description"
+                          description="Detailed description that highlights the benefits of this size"
+                        >
                           <Textarea
                             value={popup.description}
-                            onChange={(e) => updatePopup(size as keyof AdminData["popups"], { description: e.target.value })}
+                            onChange={(e) =>
+                              updatePopup(size as keyof AdminData["popups"], {
+                                description: e.target.value,
+                              })
+                            }
                             placeholder={`Perfect ${description.toLowerCase()} with ${size} assorted snacks. Great for...`}
                             rows={4}
                           />
                         </FormGroup>
 
-                        <FormGroup label="Promotional Text" description="Special offer or highlight for this product">
+                        <FormGroup
+                          label="Promotional Text"
+                          description="Special offer or highlight for this product"
+                        >
                           <Input
                             value={popup.promotionalText}
-                            onChange={(e) => updatePopup(size as keyof AdminData["popups"], { promotionalText: e.target.value })}
+                            onChange={(e) =>
+                              updatePopup(size as keyof AdminData["popups"], {
+                                promotionalText: e.target.value,
+                              })
+                            }
                             placeholder="Limited time offer with free shipping!"
                           />
                         </FormGroup>
@@ -294,17 +379,26 @@ const PopupsAdmin = () => {
 
                       {/* Right Column */}
                       <div className="space-y-4">
-                        <FormGroup label="Order Now Link" description="Direct purchase link for this product">
+                        <FormGroup
+                          label="Order Now Link"
+                          description="Direct purchase link for this product"
+                        >
                           <Input
                             value={popup.orderNowLink}
-                            onChange={(e) => updatePopup(size as keyof AdminData["popups"], { orderNowLink: e.target.value })}
+                            onChange={(e) =>
+                              updatePopup(size as keyof AdminData["popups"], {
+                                orderNowLink: e.target.value,
+                              })
+                            }
                             placeholder="https://www.walmart.com/ip/..."
                           />
                           {popup.orderNowLink && (
                             <Button
                               variant="outline"
                               size="sm"
-                              onClick={() => window.open(popup.orderNowLink, '_blank')}
+                              onClick={() =>
+                                window.open(popup.orderNowLink, "_blank")
+                              }
                               className="mt-2 text-xs"
                             >
                               <ExternalLink className="w-3 h-3 mr-1" />
@@ -313,10 +407,17 @@ const PopupsAdmin = () => {
                           )}
                         </FormGroup>
 
-                        <FormGroup label="View Details Button Text" description="Text for the 'View Full Details' button">
+                        <FormGroup
+                          label="View Details Button Text"
+                          description="Text for the 'View Full Details' button"
+                        >
                           <Input
                             value={popup.viewDetailsButtonText}
-                            onChange={(e) => updatePopup(size as keyof AdminData["popups"], { viewDetailsButtonText: e.target.value })}
+                            onChange={(e) =>
+                              updatePopup(size as keyof AdminData["popups"], {
+                                viewDetailsButtonText: e.target.value,
+                              })
+                            }
                             placeholder="View Full Details"
                           />
                         </FormGroup>
@@ -324,16 +425,24 @@ const PopupsAdmin = () => {
                         {/* Pre-fill from product data */}
                         {product && (
                           <div className="p-3 bg-gray-50 rounded-lg">
-                            <p className="text-sm font-medium text-gray-700 mb-2">Quick Fill from Product Data:</p>
+                            <p className="text-sm font-medium text-gray-700 mb-2">
+                              Quick Fill from Product Data:
+                            </p>
                             <div className="flex flex-wrap gap-2">
                               <Button
                                 variant="outline"
                                 size="sm"
-                                onClick={() => updatePopup(size as keyof AdminData["popups"], { 
-                                  title: product.shortName,
-                                  orderNowLink: product.walmartLink,
-                                  promotionalText: product.promotionalText || ""
-                                })}
+                                onClick={() =>
+                                  updatePopup(
+                                    size as keyof AdminData["popups"],
+                                    {
+                                      title: product.shortName,
+                                      orderNowLink: product.walmartLink,
+                                      promotionalText:
+                                        product.promotionalText || "",
+                                    },
+                                  )
+                                }
                                 className="text-xs"
                               >
                                 Fill from Product
@@ -349,7 +458,11 @@ const PopupsAdmin = () => {
                       label="Popup Image"
                       description="Product image for the popup (will use product image if not provided)"
                       value={popup.image}
-                      onChange={(url) => updatePopup(size as keyof AdminData["popups"], { image: url })}
+                      onChange={(url) =>
+                        updatePopup(size as keyof AdminData["popups"], {
+                          image: url,
+                        })
+                      }
                     />
                   </div>
                 </CardContent>

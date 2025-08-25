@@ -59,7 +59,9 @@ const ProductsAdmin = () => {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold text-gray-900">Products Management</h1>
+        <h1 className="text-3xl font-bold text-gray-900">
+          Products Management
+        </h1>
         <p className="text-gray-600 mt-2">
           Manage product information, images, and descriptions
         </p>
@@ -85,7 +87,9 @@ const ProductsAdmin = () => {
                   <FormGroup label="Product Name">
                     <Textarea
                       value={product.name}
-                      onChange={(e) => onChange({ ...product, name: e.target.value })}
+                      onChange={(e) =>
+                        onChange({ ...product, name: e.target.value })
+                      }
                       placeholder="Full product name"
                       rows={2}
                     />
@@ -93,24 +97,30 @@ const ProductsAdmin = () => {
                   <FormGroup label="Short Name">
                     <Input
                       value={product.shortName}
-                      onChange={(e) => onChange({ ...product, shortName: e.target.value })}
+                      onChange={(e) =>
+                        onChange({ ...product, shortName: e.target.value })
+                      }
                       placeholder="Shortened name for cards"
                     />
                   </FormGroup>
                   <FormGroup label="Size">
                     <Input
                       value={product.size}
-                      onChange={(e) => onChange({ ...product, size: e.target.value })}
+                      onChange={(e) =>
+                        onChange({ ...product, size: e.target.value })
+                      }
                       placeholder="e.g., 35 ct"
                     />
                   </FormGroup>
                 </div>
-                
+
                 <div className="space-y-4">
                   <FormGroup label="Price">
                     <Input
                       value={product.price}
-                      onChange={(e) => onChange({ ...product, price: e.target.value })}
+                      onChange={(e) =>
+                        onChange({ ...product, price: e.target.value })
+                      }
                       placeholder="$22.97"
                     />
                   </FormGroup>
@@ -124,7 +134,12 @@ const ProductsAdmin = () => {
                     <Input
                       type="number"
                       value={product.reviewCount}
-                      onChange={(e) => onChange({ ...product, reviewCount: parseInt(e.target.value) || 0 })}
+                      onChange={(e) =>
+                        onChange({
+                          ...product,
+                          reviewCount: parseInt(e.target.value) || 0,
+                        })
+                      }
                       placeholder="286"
                     />
                   </FormGroup>
@@ -134,16 +149,23 @@ const ProductsAdmin = () => {
               <FormGroup label="Description">
                 <Textarea
                   value={product.description}
-                  onChange={(e) => onChange({ ...product, description: e.target.value })}
+                  onChange={(e) =>
+                    onChange({ ...product, description: e.target.value })
+                  }
                   placeholder="Product description"
                   rows={3}
                 />
               </FormGroup>
 
-              <FormGroup label="Promotional Text" description="Optional promotional message displayed in product modal">
+              <FormGroup
+                label="Promotional Text"
+                description="Optional promotional message displayed in product modal"
+              >
                 <Input
                   value={product.promotionalText || ""}
-                  onChange={(e) => onChange({ ...product, promotionalText: e.target.value })}
+                  onChange={(e) =>
+                    onChange({ ...product, promotionalText: e.target.value })
+                  }
                   placeholder="Limited time offer with free shipping!"
                 />
               </FormGroup>
@@ -151,7 +173,9 @@ const ProductsAdmin = () => {
               <FormGroup label="Walmart Link">
                 <Input
                   value={product.walmartLink}
-                  onChange={(e) => onChange({ ...product, walmartLink: e.target.value })}
+                  onChange={(e) =>
+                    onChange({ ...product, walmartLink: e.target.value })
+                  }
                   placeholder="https://www.walmart.com/ip/..."
                 />
               </FormGroup>
@@ -163,13 +187,20 @@ const ProductsAdmin = () => {
                 onChange={(image) => onChange({ ...product, image })}
               />
 
-              <FormGroup label="Tags (Badges)" description="Add badges like 'Popular', 'Best Value', 'Starter Pack', etc.">
+              <FormGroup
+                label="Tags (Badges)"
+                description="Add badges like 'Popular', 'Best Value', 'Starter Pack', etc."
+              >
                 <Textarea
-                  value={product.tags.join('\n')}
-                  onChange={(e) => onChange({
-                    ...product,
-                    tags: e.target.value.split('\n').filter(tag => tag.trim())
-                  })}
+                  value={product.tags.join("\n")}
+                  onChange={(e) =>
+                    onChange({
+                      ...product,
+                      tags: e.target.value
+                        .split("\n")
+                        .filter((tag) => tag.trim()),
+                    })
+                  }
                   placeholder="Popular\nBest Value\nStarter Pack\nUltimate"
                   rows={3}
                 />
@@ -177,11 +208,15 @@ const ProductsAdmin = () => {
 
               <FormGroup label="Bullet Points">
                 <Textarea
-                  value={product.bulletPoints.join('\n')}
-                  onChange={(e) => onChange({
-                    ...product,
-                    bulletPoints: e.target.value.split('\n').filter(point => point.trim())
-                  })}
+                  value={product.bulletPoints.join("\n")}
+                  onChange={(e) =>
+                    onChange({
+                      ...product,
+                      bulletPoints: e.target.value
+                        .split("\n")
+                        .filter((point) => point.trim()),
+                    })
+                  }
                   placeholder="Enter each bullet point on a new line"
                   rows={6}
                 />

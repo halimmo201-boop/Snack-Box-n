@@ -24,9 +24,9 @@ const AdminDashboard = () => {
     const loadData = () => {
       const adminData = getAdminData();
       setData(adminData);
-      
+
       // Check localStorage for last modified time
-      const lastMod = localStorage.getItem('gift-a-snack-admin-data-modified');
+      const lastMod = localStorage.getItem("gift-a-snack-admin-data-modified");
       if (lastMod) {
         setLastModified(new Date(lastMod).toLocaleString());
       }
@@ -37,11 +37,15 @@ const AdminDashboard = () => {
     // Listen for data updates
     const handleDataUpdate = () => {
       loadData();
-      localStorage.setItem('gift-a-snack-admin-data-modified', Date.now().toString());
+      localStorage.setItem(
+        "gift-a-snack-admin-data-modified",
+        Date.now().toString(),
+      );
     };
 
-    window.addEventListener('adminDataUpdated', handleDataUpdate);
-    return () => window.removeEventListener('adminDataUpdated', handleDataUpdate);
+    window.addEventListener("adminDataUpdated", handleDataUpdate);
+    return () =>
+      window.removeEventListener("adminDataUpdated", handleDataUpdate);
   }, []);
 
   const quickStats = [
@@ -238,8 +242,12 @@ const AdminDashboard = () => {
 
             <button
               onClick={() => {
-                if (confirm('This will reset all content to default values. Are you sure?')) {
-                  localStorage.removeItem('gift-a-snack-admin-data');
+                if (
+                  confirm(
+                    "This will reset all content to default values. Are you sure?",
+                  )
+                ) {
+                  localStorage.removeItem("gift-a-snack-admin-data");
                   window.location.reload();
                 }
               }}
@@ -257,11 +265,11 @@ const AdminDashboard = () => {
             <button
               onClick={() => {
                 const dataStr = JSON.stringify(getAdminData(), null, 2);
-                const blob = new Blob([dataStr], { type: 'application/json' });
+                const blob = new Blob([dataStr], { type: "application/json" });
                 const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
+                const a = document.createElement("a");
                 a.href = url;
-                a.download = 'gift-a-snack-content.json';
+                a.download = "gift-a-snack-content.json";
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
@@ -297,8 +305,12 @@ const AdminDashboard = () => {
                 <p className="text-sm text-gray-600">{data.seo.metaTitle}</p>
               </div>
               <div>
-                <p className="text-sm font-medium text-gray-700">Meta Description</p>
-                <p className="text-sm text-gray-600">{data.seo.metaDescription}</p>
+                <p className="text-sm font-medium text-gray-700">
+                  Meta Description
+                </p>
+                <p className="text-sm text-gray-600">
+                  {data.seo.metaDescription}
+                </p>
               </div>
               <div>
                 <p className="text-sm font-medium text-gray-700">Keywords</p>
