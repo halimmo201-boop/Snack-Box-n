@@ -102,19 +102,6 @@ export interface AdminData {
       text: string;
     }>;
   };
-  popups: Array<{
-    id: string;
-    name: string;
-    trigger: string;
-    title: string;
-    description: string; // Main description
-    promotionalText: string; // Special promotional content
-    buttonText: string;
-    buttonLink: string;
-    image: string;
-    enabled: boolean;
-    productId?: number; // Optional field to link popup to specific product
-  }>;
   footer: {
     logo: string;
     description: string;
