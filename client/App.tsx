@@ -148,6 +148,7 @@ const App = () => {
               <Route path="carousel" element={<CarouselAdmin />} />
               <Route path="features" element={<FeaturesAdmin />} />
               <Route path="products" element={<ProductsAdmin />} />
+              <Route path="popups" element={<PopupsAdmin />} />
               <Route path="testimonials" element={<TestimonialsAdmin />} />
               <Route path="tiktok" element={<TikTokAdmin />} />
               <Route path="cta" element={<CTAAdmin />} />
