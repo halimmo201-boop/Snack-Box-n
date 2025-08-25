@@ -128,13 +128,6 @@ const AdminDashboard = () => {
       icon: Search,
       color: "bg-red-500",
     },
-    {
-      title: "Popups",
-      description: "Create and manage promotional popups",
-      href: "/admin/popups",
-      icon: MessageCircle,
-      color: "bg-teal-500",
-    },
   ];
 
   return (
