@@ -66,6 +66,7 @@ export interface AdminData {
     walmartLink: string;
     bulletPoints: string[];
     tags: string[]; // For badges like "Popular", "Best Value", etc.
+    promotionalText?: string; // Optional promotional text to display in modal
   }>;
   testimonials: Array<{
     text: string;
