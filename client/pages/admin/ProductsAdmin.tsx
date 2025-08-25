@@ -52,6 +52,7 @@ const ProductsAdmin = () => {
     image: "",
     walmartLink: "",
     bulletPoints: [],
+    tags: [],
   });
 
   return (
@@ -153,12 +154,24 @@ const ProductsAdmin = () => {
                 onChange={(image) => onChange({ ...product, image })}
               />
 
+              <FormGroup label="Tags (Badges)" description="Add badges like 'Popular', 'Best Value', 'Starter Pack', etc.">
+                <Textarea
+                  value={product.tags.join('\n')}
+                  onChange={(e) => onChange({
+                    ...product,
+                    tags: e.target.value.split('\n').filter(tag => tag.trim())
+                  })}
+                  placeholder="Popular\nBest Value\nStarter Pack\nUltimate"
+                  rows={3}
+                />
+              </FormGroup>
+
               <FormGroup label="Bullet Points">
                 <Textarea
                   value={product.bulletPoints.join('\n')}
-                  onChange={(e) => onChange({ 
-                    ...product, 
-                    bulletPoints: e.target.value.split('\n').filter(point => point.trim()) 
+                  onChange={(e) => onChange({
+                    ...product,
+                    bulletPoints: e.target.value.split('\n').filter(point => point.trim())
                   })}
                   placeholder="Enter each bullet point on a new line"
                   rows={6}
