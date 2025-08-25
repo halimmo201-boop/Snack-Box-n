@@ -1701,11 +1701,20 @@ export default function Index() {
                   </h2>
                 )}
 
-                {/* Popup Content */}
-                {activePopup.content && (
-                  <p className="text-gray-700 mb-6 text-center leading-relaxed text-base sm:text-lg">
-                    {activePopup.content}
+                {/* Popup Description */}
+                {activePopup.description && (
+                  <p className="text-gray-700 mb-4 text-center leading-relaxed text-base sm:text-lg">
+                    {activePopup.description}
                   </p>
+                )}
+
+                {/* Promotional Text */}
+                {activePopup.promotionalText && (
+                  <div className="bg-gradient-to-r from-logo-green/10 to-green-400/10 border border-logo-green/20 rounded-lg p-4 mb-6 text-center">
+                    <p className="text-logo-green font-bold text-base sm:text-lg">
+                      {activePopup.promotionalText}
+                    </p>
+                  </div>
                 )}
 
                 {/* Action Buttons */}
