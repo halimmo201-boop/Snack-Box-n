@@ -450,6 +450,40 @@ const defaultAdminData: AdminData = {
       { icon: "CheckCircle", text: "Satisfaction Guaranteed" },
     ],
   },
+  popups: {
+    35: {
+      title: "Spread the Joy Snack Pack",
+      description: "Perfect starter pack for spreading joy! 35 count assortment of chips, crackers, cookies, and candy in beautifully branded packaging.",
+      image: "https://cdn.builder.io/api/v1/image/assets%2F79b7dfd5cb0f4ca0b96e836c27c6ef40%2F77788b1b06194d9e9278b4a63bb3471e?format=webp&width=400",
+      promotionalText: "Limited time offer with free shipping!",
+      orderNowLink: "https://www.walmart.com/ip/Gift-a-Snack-35-Count-Snacks-Box-with-Variety-Assortment-of-snack-packs-chips-variety-Crackers-Cookies-Candy/6277108895?classType=VARIANT",
+      viewDetailsButtonText: "View Full Details"
+    },
+    42: {
+      title: "Chip Variety Snack Box",
+      description: "Popular choice! 42 count variety box with top brands like Airheads, Cheez It, and Famous Amos. Perfect for families and gatherings.",
+      image: "https://cdn.builder.io/api/v1/image/assets%2F79b7dfd5cb0f4ca0b96e836c27c6ef40%2Fcd06d6ab52e341e2b57efd6b128aeeaa?format=webp&width=400",
+      promotionalText: "Best value for families!",
+      orderNowLink: "https://www.walmart.com/ip/Gift-a-Snack-Chip-Variety-Snack-Box-Snack-Pack-Variety-Box-42-Count/5298521902?classType=VARIANT&athbdg=L1600",
+      viewDetailsButtonText: "View Full Details"
+    },
+    52: {
+      title: "Premium Variety Snack Box",
+      description: "Customer favorite! 52 count box filled with diverse sweet and salty treats. Beautifully packaged for the perfect gift experience.",
+      image: "https://cdn.builder.io/api/v1/image/assets%2F79b7dfd5cb0f4ca0b96e836c27c6ef40%2F5ff73d8278224c2ab0b862f059e3802c?format=webp&width=400",
+      promotionalText: "Customer favorite with best value!",
+      orderNowLink: "https://www.walmart.com/ip/Gift-a-Snack-52-Count-Snack-Box-with-Variety-Snacks-Chips-Crackers-Cookies-Candy/5915077819?classType=VARIANT&athbdg=L1900",
+      viewDetailsButtonText: "View Full Details"
+    },
+    105: {
+      title: "Ultimate Snack Box Collection",
+      description: "The ultimate experience! 105 count pack with America's favorite candies, chips, crackers, and bars. Perfect for large gatherings and celebrations.",
+      image: "https://cdn.builder.io/api/v1/image/assets%2F79b7dfd5cb0f4ca0b96e836c27c6ef40%2F936b74c9566f406ebebd96074d052d09?format=webp&width=400",
+      promotionalText: "America's favorite candies, chips, crackers, and bars included!",
+      orderNowLink: "https://www.walmart.com/ip/Ultimate-Snack-Box-Variety-Pack-105-Count-by-Gift-A-Snack/14496505954?classType=VARIANT",
+      viewDetailsButtonText: "View Full Details"
+    }
+  },
   footer: {
     logo: "https://cdn.builder.io/api/v1/image/assets%2F79b7dfd5cb0f4ca0b96e836c27c6ef40%2Fcd932fcd18414ba798762d622c2b825c?format=webp&width=240&quality=90",
     description: "Premium snack boxes perfect for gifts and special occasions.",
