@@ -103,6 +103,40 @@ export interface AdminData {
       text: string;
     }>;
   };
+  popups: {
+    35: {
+      title: string;
+      description: string;
+      image: string;
+      promotionalText: string;
+      orderNowLink: string;
+      viewDetailsButtonText: string;
+    };
+    42: {
+      title: string;
+      description: string;
+      image: string;
+      promotionalText: string;
+      orderNowLink: string;
+      viewDetailsButtonText: string;
+    };
+    52: {
+      title: string;
+      description: string;
+      image: string;
+      promotionalText: string;
+      orderNowLink: string;
+      viewDetailsButtonText: string;
+    };
+    105: {
+      title: string;
+      description: string;
+      image: string;
+      promotionalText: string;
+      orderNowLink: string;
+      viewDetailsButtonText: string;
+    };
+  };
   footer: {
     logo: string;
     description: string;
