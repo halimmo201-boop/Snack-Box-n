@@ -101,6 +101,13 @@ const AdminDashboard = () => {
       color: "bg-green-500",
     },
     {
+      title: "Popups",
+      description: "Configure promotional popups for each product size",
+      href: "/admin/popups",
+      icon: MessageCircle,
+      color: "bg-blue-500",
+    },
+    {
       title: "Testimonials",
       description: "Add and edit customer reviews and ratings",
       href: "/admin/testimonials",
