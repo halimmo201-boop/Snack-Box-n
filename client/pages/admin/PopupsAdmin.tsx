@@ -1,27 +1,58 @@
 import { useState, useEffect } from "react";
-import { getAdminData, saveAdminData, AdminData, generateId } from "@/lib/adminData";
+import { getAdminData, saveAdminData, AdminData } from "@/lib/adminData";
 import {
   AdminSection,
   FormGroup,
   ImageUpload,
-  DynamicList,
 } from "@/components/admin/AdminComponents";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
-import { Eye, MessageCircle, ExternalLink, Package } from "lucide-react";
+import { Eye, Package2, ShoppingCart, ExternalLink } from "lucide-react";
 
-type PopupItem = AdminData["popups"][0];
+type PopupData = AdminData["popups"][35];
 
 const PopupsAdmin = () => {
-  const [data, setData] = useState<AdminData["popups"]>([]);
+  const [data, setData] = useState<AdminData["popups"]>({
+    35: {
+      title: "",
+      description: "",
+      image: "",
+      promotionalText: "",
+      orderNowLink: "",
+      viewDetailsButtonText: "View Full Details"
+    },
+    42: {
+      title: "",
+      description: "",
+      image: "",
+      promotionalText: "",
+      orderNowLink: "",
+      viewDetailsButtonText: "View Full Details"
+    },
+    52: {
+      title: "",
+      description: "",
+      image: "",
+      promotionalText: "",
+      orderNowLink: "",
+      viewDetailsButtonText: "View Full Details"
+    },
+    105: {
+      title: "",
+      description: "",
+      image: "",
+      promotionalText: "",
+      orderNowLink: "",
+      viewDetailsButtonText: "View Full Details"
+    }
+  });
   const [saving, setSaving] = useState(false);
-  const [originalData, setOriginalData] = useState<AdminData["popups"]>([]);
+  const [originalData, setOriginalData] = useState<AdminData["popups"]>(data);
   const [products, setProducts] = useState<AdminData["products"]>([]);
-  const [previewPopup, setPreviewPopup] = useState<PopupItem | null>(null);
+  const [previewPopup, setPreviewPopup] = useState<{popup: PopupData, size: string} | null>(null);
 
   useEffect(() => {
     const adminData = getAdminData();
@@ -47,36 +78,33 @@ const PopupsAdmin = () => {
     setData(originalData);
   };
 
-  const createNewPopup = (): PopupItem => ({
-    id: generateId(),
-    name: `Popup ${data.length + 1}`,
-    trigger: "button-click",
-    title: "",
-    description: "",
-    promotionalText: "",
-    buttonText: "",
-    buttonLink: "",
-    image: "",
-    enabled: false,
-    productId: undefined,
-  });
+  const updatePopup = (size: keyof AdminData["popups"], updates: Partial<PopupData>) => {
+    setData(prev => ({
+      ...prev,
+      [size]: { ...prev[size], ...updates }
+    }));
+  };
 
-  const triggerOptions = [
-    { value: "page-load", label: "Page Load" },
-    { value: "button-click", label: "Button Click" },
-    { value: "scroll", label: "Scroll (50%)" },
-    { value: "exit-intent", label: "Exit Intent" },
-    { value: "time-delay", label: "Time Delay (5s)" },
-  ];
+  const getProductForSize = (size: string) => {
+    return products.find(product => product.size === `${size} ct`);
+  };
 
-  const PopupPreviewModal = ({ popup, onClose }: { popup: PopupItem; onClose: () => void }) => (
+  const PopupPreviewModal = ({ 
+    popup, 
+    size, 
+    onClose 
+  }: { 
+    popup: PopupData; 
+    size: string;
+    onClose: () => void;
+  }) => (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-xl max-w-md w-full relative">
+      <div className="bg-white rounded-xl max-w-md w-full relative shadow-2xl">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 z-10"
+          className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 z-10 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100"
         >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
@@ -87,7 +115,7 @@ const PopupsAdmin = () => {
               <img
                 src={popup.image}
                 alt="Popup"
-                className="w-full h-32 object-cover rounded-lg"
+                className="w-full h-40 object-contain rounded-lg bg-gray-50 p-2"
               />
             </div>
           )}
@@ -99,7 +127,7 @@ const PopupsAdmin = () => {
           )}
           
           {popup.description && (
-            <p className="text-gray-600 mb-3 leading-relaxed">
+            <p className="text-gray-600 mb-4 leading-relaxed">
               {popup.description}
             </p>
           )}
@@ -107,304 +135,258 @@ const PopupsAdmin = () => {
           {popup.promotionalText && (
             <div className="bg-gradient-to-r from-logo-green/10 to-green-400/10 border border-logo-green/20 rounded-lg p-3 mb-4">
               <p className="text-logo-green font-semibold text-sm">
-                {popup.promotionalText}
+                🎉 {popup.promotionalText}
               </p>
             </div>
           )}
           
-          {popup.buttonText && (
+          <div className="flex gap-3">
+            {popup.orderNowLink && (
+              <Button
+                className="flex-1 bg-logo-green hover:bg-green-600 text-white font-bold"
+                onClick={() => {
+                  window.open(popup.orderNowLink, '_blank');
+                }}
+              >
+                <ShoppingCart className="w-4 h-4 mr-2" />
+                Order Now
+              </Button>
+            )}
+            
             <Button
-              className="w-full bg-logo-green hover:bg-green-600"
+              variant="outline"
+              className="flex-1 border-blue-500 text-blue-600 hover:bg-blue-50"
               onClick={() => {
-                if (popup.buttonLink) {
-                  if (popup.buttonLink.startsWith('mailto:')) {
-                    window.location.href = popup.buttonLink;
-                  } else {
-                    window.open(popup.buttonLink, '_blank');
-                  }
-                }
+                // This would open the full product modal in the real implementation
+                alert(`Would open full details for ${size} count product`);
               }}
             >
-              {popup.buttonText}
+              <Eye className="w-4 h-4 mr-2" />
+              {popup.viewDetailsButtonText}
             </Button>
-          )}
+          </div>
         </div>
       </div>
     </div>
   );
+
+  const productSizes = [
+    { size: 35, label: "35 Count", color: "bg-blue-500", description: "Starter Pack" },
+    { size: 42, label: "42 Count", color: "bg-green-500", description: "Popular Choice" },
+    { size: 52, label: "52 Count", color: "bg-purple-500", description: "Best Value" },
+    { size: 105, label: "105 Count", color: "bg-orange-500", description: "Ultimate Pack" }
+  ];
 
   return (
     <div className="space-y-8">
       <div>
         <h1 className="text-3xl font-bold text-gray-900">Popups Management</h1>
         <p className="text-gray-600 mt-2">
-          Create and manage promotional popups and lead collection forms
+          Manage promotional popups for each product size. These popups appear when customers click on product cards.
         </p>
       </div>
 
       {/* Preview Modal */}
       {previewPopup && (
         <PopupPreviewModal
-          popup={previewPopup}
+          popup={previewPopup.popup}
+          size={previewPopup.size}
           onClose={() => setPreviewPopup(null)}
         />
       )}
 
       <AdminSection
-        title="Popups Configuration"
-        description="Create engaging popups to capture leads and promote special offers"
+        title="Product Size Popups"
+        description="Configure popups that appear when customers click on each product card. Each popup should entice customers to make a purchase and provide a way to view full product details."
         onSave={handleSave}
         onReset={handleReset}
         saving={saving}
       >
-        <div className="space-y-6">
-          {/* Current Popups Overview */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <MessageCircle className="w-5 h-5" />
-                Active Popups Overview
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div className="text-center p-4 bg-blue-50 rounded-lg">
-                  <div className="text-2xl font-bold text-blue-600">
-                    {data.length}
-                  </div>
-                  <div className="text-sm text-blue-800">Total Popups</div>
-                </div>
-                <div className="text-center p-4 bg-green-50 rounded-lg">
-                  <div className="text-2xl font-bold text-green-600">
-                    {data.filter(p => p.enabled).length}
-                  </div>
-                  <div className="text-sm text-green-800">Active Popups</div>
-                </div>
-                <div className="text-center p-4 bg-purple-50 rounded-lg">
-                  <div className="text-2xl font-bold text-purple-600">
-                    {data.filter(p => p.productId).length}
-                  </div>
-                  <div className="text-sm text-purple-800">Product Popups</div>
-                </div>
-                <div className="text-center p-4 bg-yellow-50 rounded-lg">
-                  <div className="text-2xl font-bold text-yellow-600">
-                    {data.filter(p => !p.productId).length}
-                  </div>
-                  <div className="text-sm text-yellow-800">General Popups</div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Popups List */}
-          <DynamicList
-            title="Popups"
-            items={data}
-            onItemsChange={setData}
-            createNewItem={createNewPopup}
-            addButtonText="Add New Popup"
-            renderItem={(popup, index, onChange) => (
-              <div className="space-y-6">
-                {/* Header with status */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <h4 className="text-lg font-semibold text-gray-900">
-                      {popup.name || `Popup ${index + 1}`}
-                    </h4>
-                    <Badge variant={popup.enabled ? "default" : "secondary"}>
-                      {popup.enabled ? "Active" : "Disabled"}
+        <div className="space-y-8">
+          {/* Overview Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            {productSizes.map(({ size, label, color, description }) => {
+              const product = getProductForSize(size.toString());
+              const popup = data[size as keyof AdminData["popups"]];
+              const isConfigured = popup.title && popup.description && popup.orderNowLink;
+              
+              return (
+                <Card key={size} className="text-center">
+                  <CardContent className="p-4">
+                    <div className={`w-12 h-12 ${color} rounded-full flex items-center justify-center mx-auto mb-3`}>
+                      <Package2 className="w-6 h-6 text-white" />
+                    </div>
+                    <h3 className="font-bold text-gray-900">{label}</h3>
+                    <p className="text-sm text-gray-600 mb-2">{description}</p>
+                    <Badge variant={isConfigured ? "default" : "secondary"} className="text-xs">
+                      {isConfigured ? "Configured" : "Needs Setup"}
                     </Badge>
-                    {popup.productId && (
-                      <Badge variant="outline" className="bg-purple-50 text-purple-700 border-purple-200">
-                        <Package className="w-3 h-3 mr-1" />
-                        Product {popup.productId}
-                      </Badge>
+                    {product && (
+                      <p className="text-xs text-gray-500 mt-1">${product.price}</p>
                     )}
-                  </div>
-                  <div className="flex items-center gap-2">
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+
+          {/* Individual Popup Configurations */}
+          {productSizes.map(({ size, label, color, description }) => {
+            const popup = data[size as keyof AdminData["popups"]];
+            const product = getProductForSize(size.toString());
+            
+            return (
+              <Card key={size} className="border-l-4" style={{ borderLeftColor: color.replace('bg-', '').replace('-500', '') === 'blue' ? '#3b82f6' : color.replace('bg-', '').replace('-500', '') === 'green' ? '#10b981' : color.replace('bg-', '').replace('-500', '') === 'purple' ? '#8b5cf6' : '#f97316' }}>
+                <CardHeader>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <CardTitle className="flex items-center gap-3">
+                        <div className={`w-8 h-8 ${color} rounded-full flex items-center justify-center`}>
+                          <Package2 className="w-4 h-4 text-white" />
+                        </div>
+                        {label} Popup Configuration
+                      </CardTitle>
+                      <p className="text-gray-600 text-sm mt-1">
+                        {description} • {product ? `$${product.price}` : 'Product not found'}
+                      </p>
+                    </div>
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => setPreviewPopup(popup)}
+                      onClick={() => setPreviewPopup({ popup, size: size.toString() })}
                       className="flex items-center gap-2"
                     >
                       <Eye className="w-4 h-4" />
                       Preview
                     </Button>
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm text-gray-600">Enabled</span>
-                      <Switch
-                        checked={popup.enabled}
-                        onCheckedChange={(enabled) => onChange({ ...popup, enabled })}
-                      />
-                    </div>
                   </div>
-                </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      {/* Left Column */}
+                      <div className="space-y-4">
+                        <FormGroup label="Popup Title" description="Compelling headline for this product size">
+                          <Input
+                            value={popup.title}
+                            onChange={(e) => updatePopup(size as keyof AdminData["popups"], { title: e.target.value })}
+                            placeholder={`e.g., ${description} - Perfect for...`}
+                          />
+                        </FormGroup>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {/* Basic Settings */}
-                  <div className="space-y-4">
-                    <h5 className="font-medium text-gray-900">Basic Settings</h5>
-                    
-                    <FormGroup label="Popup Name" description="Internal name for this popup">
-                      <Input
-                        value={popup.name}
-                        onChange={(e) => onChange({ ...popup, name: e.target.value })}
-                        placeholder="e.g., Welcome Offer"
-                      />
-                    </FormGroup>
+                        <FormGroup label="Description" description="Detailed description that highlights the benefits of this size">
+                          <Textarea
+                            value={popup.description}
+                            onChange={(e) => updatePopup(size as keyof AdminData["popups"], { description: e.target.value })}
+                            placeholder={`Perfect ${description.toLowerCase()} with ${size} assorted snacks. Great for...`}
+                            rows={4}
+                          />
+                        </FormGroup>
 
-                    <FormGroup label="Associated Product" description="Link this popup to a specific product (optional)">
-                      <select
-                        value={popup.productId || ""}
-                        onChange={(e) => onChange({ ...popup, productId: e.target.value ? parseInt(e.target.value) : undefined })}
-                        className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                      >
-                        <option value="">General Popup (Not product-specific)</option>
-                        {products.map((product) => (
-                          <option key={product.id} value={product.id}>
-                            {product.shortName} ({product.size})
-                          </option>
-                        ))}
-                      </select>
-                    </FormGroup>
-
-                    <FormGroup label="Trigger" description="When should this popup appear?">
-                      <select
-                        value={popup.trigger}
-                        onChange={(e) => onChange({ ...popup, trigger: e.target.value })}
-                        className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                      >
-                        {triggerOptions.map((option) => (
-                          <option key={option.value} value={option.value}>
-                            {option.label}
-                          </option>
-                        ))}
-                      </select>
-                    </FormGroup>
-
-                    <FormGroup label="Title" description="Main heading of the popup">
-                      <Input
-                        value={popup.title}
-                        onChange={(e) => onChange({ ...popup, title: e.target.value })}
-                        placeholder="e.g., Welcome to Gift A Snack!"
-                      />
-                    </FormGroup>
-                  </div>
-
-                  {/* Content */}
-                  <div className="space-y-4">
-                    <h5 className="font-medium text-gray-900">Content</h5>
-                    
-                    <FormGroup label="Description" description="Main message or offer description">
-                      <Textarea
-                        value={popup.description}
-                        onChange={(e) => onChange({ ...popup, description: e.target.value })}
-                        placeholder="Our 35-count snack box is perfect for testing our premium variety. Great for small offices, dorm rooms, or personal treats."
-                        rows={3}
-                      />
-                    </FormGroup>
-
-                    <FormGroup label="Promotional Text" description="Special promotional content or highlight">
-                      <Input
-                        value={popup.promotionalText}
-                        onChange={(e) => onChange({ ...popup, promotionalText: e.target.value })}
-                        placeholder="Limited time offer with free shipping!"
-                      />
-                    </FormGroup>
-
-                    <FormGroup label="Button Text" description="Call-to-action button text">
-                      <Input
-                        value={popup.buttonText}
-                        onChange={(e) => onChange({ ...popup, buttonText: e.target.value })}
-                        placeholder="e.g., Get Discount"
-                      />
-                    </FormGroup>
-
-                    <FormGroup label="Button Link" description="Where should the button take users?">
-                      <div className="space-y-2">
-                        <Input
-                          value={popup.buttonLink}
-                          onChange={(e) => onChange({ ...popup, buttonLink: e.target.value })}
-                          placeholder="https://example.com or mailto:info@giftasnack.com"
-                        />
-                        <div className="text-xs text-gray-500">
-                          Use "mailto:" for email links or "https://" for external links
-                        </div>
+                        <FormGroup label="Promotional Text" description="Special offer or highlight for this product">
+                          <Input
+                            value={popup.promotionalText}
+                            onChange={(e) => updatePopup(size as keyof AdminData["popups"], { promotionalText: e.target.value })}
+                            placeholder="Limited time offer with free shipping!"
+                          />
+                        </FormGroup>
                       </div>
-                    </FormGroup>
-                  </div>
-                </div>
 
-                {/* Image Upload */}
-                <ImageUpload
-                  label="Popup Image"
-                  description="Optional image to display in the popup (recommended: 400x200px)"
-                  value={popup.image}
-                  onChange={(url) => onChange({ ...popup, image: url })}
-                />
+                      {/* Right Column */}
+                      <div className="space-y-4">
+                        <FormGroup label="Order Now Link" description="Direct purchase link for this product">
+                          <Input
+                            value={popup.orderNowLink}
+                            onChange={(e) => updatePopup(size as keyof AdminData["popups"], { orderNowLink: e.target.value })}
+                            placeholder="https://www.walmart.com/ip/..."
+                          />
+                          {popup.orderNowLink && (
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => window.open(popup.orderNowLink, '_blank')}
+                              className="mt-2 text-xs"
+                            >
+                              <ExternalLink className="w-3 h-3 mr-1" />
+                              Test Link
+                            </Button>
+                          )}
+                        </FormGroup>
 
-                {/* Test Link */}
-                {popup.buttonLink && (
-                  <div className="p-4 bg-gray-50 rounded-lg">
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm font-medium text-gray-700">
-                        Test Button Link:
-                      </span>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => {
-                          if (popup.buttonLink.startsWith('mailto:')) {
-                            window.location.href = popup.buttonLink;
-                          } else {
-                            window.open(popup.buttonLink, '_blank');
-                          }
-                        }}
-                        className="flex items-center gap-2"
-                      >
-                        <ExternalLink className="w-4 h-4" />
-                        Test Link
-                      </Button>
+                        <FormGroup label="View Details Button Text" description="Text for the 'View Full Details' button">
+                          <Input
+                            value={popup.viewDetailsButtonText}
+                            onChange={(e) => updatePopup(size as keyof AdminData["popups"], { viewDetailsButtonText: e.target.value })}
+                            placeholder="View Full Details"
+                          />
+                        </FormGroup>
+
+                        {/* Pre-fill from product data */}
+                        {product && (
+                          <div className="p-3 bg-gray-50 rounded-lg">
+                            <p className="text-sm font-medium text-gray-700 mb-2">Quick Fill from Product Data:</p>
+                            <div className="flex flex-wrap gap-2">
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => updatePopup(size as keyof AdminData["popups"], { 
+                                  title: product.shortName,
+                                  orderNowLink: product.walmartLink,
+                                  promotionalText: product.promotionalText || ""
+                                })}
+                                className="text-xs"
+                              >
+                                Fill from Product
+                              </Button>
+                            </div>
+                          </div>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                )}
-              </div>
-            )}
-          />
 
-          {/* Instructions */}
+                    {/* Image Upload */}
+                    <ImageUpload
+                      label="Popup Image"
+                      description="Product image for the popup (will use product image if not provided)"
+                      value={popup.image}
+                      onChange={(url) => updatePopup(size as keyof AdminData["popups"], { image: url })}
+                    />
+                  </div>
+                </CardContent>
+              </Card>
+            );
+          })}
+
+          {/* Usage Instructions */}
           <Card className="bg-blue-50 border-blue-200">
             <CardHeader>
-              <CardTitle className="text-blue-900 text-lg">Popup Guidelines</CardTitle>
+              <CardTitle className="text-blue-900 text-lg flex items-center gap-2">
+                <Package2 className="w-5 h-5" />
+                How Product Popups Work
+              </CardTitle>
             </CardHeader>
             <CardContent>
-              <ul className="space-y-2 text-sm text-blue-800">
-                <li className="flex items-start gap-2">
-                  <span className="text-blue-600 mt-1">•</span>
-                  <span>Keep titles short and attention-grabbing</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-blue-600 mt-1">•</span>
-                  <span>Clearly state the value proposition in the content</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-blue-600 mt-1">•</span>
-                  <span>Use action words in button text like "Get", "Claim", "Download"</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-blue-600 mt-1">•</span>
-                  <span><strong>Product-Specific Popups:</strong> Associate popups with specific products to create targeted messaging for each snack box size</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-blue-600 mt-1">•</span>
-                  <span>Test your popups with the preview feature before enabling</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-blue-600 mt-1">•</span>
-                  <span>Only enable 1-2 general popups at a time to avoid overwhelming users</span>
-                </li>
-              </ul>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-blue-800">
+                <div>
+                  <h4 className="font-semibold mb-2">User Flow:</h4>
+                  <ol className="space-y-1 list-decimal list-inside">
+                    <li>Customer clicks on a product card</li>
+                    <li>Popup appears with size-specific messaging</li>
+                    <li>Customer can "Order Now" (goes to purchase)</li>
+                    <li>Or "View Full Details" (opens product modal)</li>
+                  </ol>
+                </div>
+                <div>
+                  <h4 className="font-semibold mb-2">Best Practices:</h4>
+                  <ul className="space-y-1">
+                    <li>• Highlight unique benefits of each size</li>
+                    <li>• Use compelling promotional text</li>
+                    <li>• Include time-sensitive offers when possible</li>
+                    <li>• Test all purchase links regularly</li>
+                    <li>• Keep descriptions concise but persuasive</li>
+                  </ul>
+                </div>
+              </div>
             </CardContent>
           </Card>
         </div>
