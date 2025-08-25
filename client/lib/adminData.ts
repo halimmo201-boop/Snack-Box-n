@@ -241,6 +241,7 @@ const defaultAdminData: AdminData = {
       walmartLink:
         "https://www.walmart.com/ip/Gift-a-Snack-35-Count-Snacks-Box-with-Variety-Assortment-of-snack-packs-chips-variety-Crackers-Cookies-Candy/6277108895?classType=VARIANT",
       tags: ["Starter Pack"],
+      promotionalText: "Limited time offer with free shipping!",
       bulletPoints: [
         "Beautifully branded high-end packaging for an impressive gift.",
         "Convenient individual servings for on-the-go snacking.",
@@ -266,6 +267,7 @@ const defaultAdminData: AdminData = {
       walmartLink:
         "https://www.walmart.com/ip/Gift-a-Snack-Chip-Variety-Snack-Box-Snack-Pack-Variety-Box-42-Count/5298521902?classType=VARIANT&athbdg=L1600",
       tags: ["Popular"],
+      promotionalText: "Best value for families!",
       bulletPoints: [
         "The Gift a Snack Chip Variety Snack Box contains 42 individually wrapped treats, including chips, crackers, cookies, and candy.",
         "Variety assortment of brands like Airheads, Cheez It, and Famous Amos.",
@@ -290,6 +292,7 @@ const defaultAdminData: AdminData = {
       walmartLink:
         "https://www.walmart.com/ip/Gift-a-Snack-52-Count-Snack-Box-with-Variety-Snacks-Chips-Crackers-Cookies-Candy/5915077819?classType=VARIANT&athbdg=L1900",
       tags: ["Best Value"],
+      promotionalText: "Customer favorite!",
       bulletPoints: [
         "Beautifully branded high-end packaging for an impressive gift.",
         "Convenient individual servings for on-the-go snacking.",
@@ -316,6 +319,7 @@ const defaultAdminData: AdminData = {
       walmartLink:
         "https://www.walmart.com/ip/Ultimate-Snack-Box-Variety-Pack-105-Count-by-Gift-A-Snack/14496505954?classType=VARIANT",
       tags: ["Ultimate"],
+      promotionalText: "America's favorite candies, chips, crackers, and bars included!",
       bulletPoints: [
         "105-count pack with America's favorite candies, chips, crackers, and bars.",
         "Perfectly packaged in individual servings for on-the-go ease.",
