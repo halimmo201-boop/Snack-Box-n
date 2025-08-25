@@ -19,8 +19,8 @@ import TestimonialsAdmin from "./pages/admin/TestimonialsAdmin";
 import TikTokAdmin from "./pages/admin/TikTokAdmin";
 import CTAAdmin from "./pages/admin/CTAAdmin";
 import SEOAdmin from "./pages/admin/SEOAdmin";
-import PopupsAdmin from "./pages/admin/PopupsAdmin";
 import FooterAdmin from "./pages/admin/FooterAdmin";
+import PopupsAdmin from "./pages/admin/PopupsAdmin";
 import { useEffect } from "react";
 
 const queryClient = new QueryClient();
@@ -148,11 +148,11 @@ const App = () => {
               <Route path="carousel" element={<CarouselAdmin />} />
               <Route path="features" element={<FeaturesAdmin />} />
               <Route path="products" element={<ProductsAdmin />} />
+              <Route path="popups" element={<PopupsAdmin />} />
               <Route path="testimonials" element={<TestimonialsAdmin />} />
               <Route path="tiktok" element={<TikTokAdmin />} />
               <Route path="cta" element={<CTAAdmin />} />
               <Route path="seo" element={<SEOAdmin />} />
-              <Route path="popups" element={<PopupsAdmin />} />
               <Route path="footer" element={<FooterAdmin />} />
             </Route>
 
