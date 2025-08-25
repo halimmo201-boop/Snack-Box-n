@@ -644,7 +644,7 @@ export default function Index() {
     );
   }
 
-  const { hero, carousel, features, products, testimonials, tiktok, cta, footer } = adminData;
+  const { hero, carousel, features, products, testimonials, tiktok, cta, footer, popups } = adminData;
 
   const scrollToProducts = () => {
     document
